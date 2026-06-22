@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   THEE GRACE GARDEN — Design Tokens (Tailwind v4 @theme)
+   Black & Liquid Gold · Heraldic · Ritz-Carlton restraint
+   ───────────────────────────────────────────────────────────── */
+
+@theme inline {
+  /* ── Brand Colors ── */
+  --color-brand-black: #0C0B09;
+  --color-brand-charcoal: #161410;
+  --color-brand-ivory: #F6F1E6;
+  --color-brand-cream: #FBF7EC;
+  --color-brand-gold: #C8A24A;
+  --color-brand-gold-bright: #E6C667;
+  --color-brand-gold-deep: #9C7A2E;
+  --color-brand-sand: #C9BEA3;
+  --color-brand-text-dark: #1A1813;
+  --color-brand-muted: #6B6557;
+
+  /* ── Font Families (set by next/font CSS vars) ── */
+  --font-wordmark: var(--font-cinzel), "Times New Roman", serif;
+  --font-display: var(--font-cormorant), "Georgia", serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* ── Animations ── */
+  --animate-ken-burns: ken-burns 14s ease-in-out infinite alternate;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s ease-in-out infinite;
+  --animate-count-up: count-up 0.6s ease-out forwards;
+}
+
+/* ── Keyframes ── */
+@keyframes ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BASE STYLES
+   ───────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0C0B09;
+  color: #F6F1E6;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scroll-margin for anchored sections (clears fixed header) */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LIQUID GOLD GRADIENT (wordmark, accents)
+   ───────────────────────────────────────────────────────────── */
+
+.text-liquid-gold {
+  background: linear-gradient(180deg, #E6C667 0%, #C8A24A 45%, #9C7A2E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-liquid-gold-shadow {
+  background: linear-gradient(180deg, #E6C667 0%, #C8A24A 45%, #9C7A2E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.5));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GLASS MORPHISM
+   ───────────────────────────────────────────────────────────── */
+
+.glass-dark {
+  background: linear-gradient(135deg, rgba(200, 162, 74, 0.05) 0%, rgba(12, 11, 9, 0.3) 100%);
+  backdrop-filter: blur(64px) saturate(2.5);
+  -webkit-backdrop-filter: blur(64px) saturate(2.5);
+  border: 1px solid rgba(200, 162, 74, 0.2);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.glass-light {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(246, 241, 230, 0.45) 100%);
+  backdrop-filter: blur(64px) saturate(2.5);
+  -webkit-backdrop-filter: blur(64px) saturate(2.5);
+  border: 1px solid rgba(200, 162, 74, 0.25);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 8px 32px rgba(12, 11, 9, 0.1);
+}
+
+.glass-widget {
+  background: rgba(12, 11, 9, 0.55);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border: 1px solid rgba(200, 162, 74, 0.2);
+}
+
+/* Fallback for no backdrop-filter support */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-dark {
+    background: rgba(12, 11, 9, 0.92);
+  }
+  .glass-light {
+    background: rgba(246, 241, 230, 0.97);
+  }
+  .glass-widget {
+    background: rgba(12, 11, 9, 0.85);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-dark {
+    background: rgba(12, 11, 9, 0.92);
+  }
+  .glass-light {
+    background: rgba(246, 241, 230, 0.97);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GOLD HAIRLINE & ORNAMENTAL
+   ───────────────────────────────────────────────────────────── */
+
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #C8A24A 20%,
+    #E6C667 50%,
+    #C8A24A 80%,
+    transparent 100%
+  );
+}
+
+.gold-hairline-v {
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #C8A24A 20%,
+    #E6C667 50%,
+    #C8A24A 80%,
+    transparent 100%
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GOLD UNDERLINE WIPE (nav links, text links)
+   ───────────────────────────────────────────────────────────── */
+
+.gold-underline-wipe {
+  position: relative;
+}
+
+.gold-underline-wipe::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #C8A24A;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gold-underline-wipe:hover::after,
+.gold-underline-wipe.active::after {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FOCUS STYLES (A11Y — gold focus rings)
+   ───────────────────────────────────────────────────────────── */
+
+*:focus-visible {
+  outline: 2px solid #C8A24A;
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #C8A24A;
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   REDUCED MOTION
+   ───────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-ken-burns,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TYPOGRAPHY UTILITIES
+   ───────────────────────────────────────────────────────────── */
+
+.heading-hero {
+  font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.tracking-wordmark {
+  letter-spacing: 0.12em;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCROLLBAR (dark, minimal)
+   ───────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0C0B09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8A24A;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E6C667;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #C8A24A #0C0B09;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PLACEHOLDER IMAGE SYSTEM (Part 10)
+   ───────────────────────────────────────────────────────────── */
+
+.placeholder-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #161410 0%, #0C0B09 100%);
+  border: 1px solid rgba(200, 162, 74, 0.15);
+  overflow: hidden;
+}
+
+.placeholder-image::before {
+  content: "❦";
+  position: absolute;
+  font-size: 3rem;
+  color: rgba(200, 162, 74, 0.08);
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FORM INPUTS (≥16px to prevent iOS zoom)
+   ───────────────────────────────────────────────────────────── */
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6B6557;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SELECTION
+   ───────────────────────────────────────────────────────────── */
+
+::selection {
+  background: rgba(200, 162, 74, 0.3);
+  color: #F6F1E6;
+}
